@@ -18,15 +18,15 @@ The calculator boots the ROM the site serves, at `rom/ti84ce.rom`, with no click
 never asked for anything: the file input, the drop zone, the ROM panel, the Change ROM button and the CEmu dump wizard
 link are gone from the page, and the tests assert there is no `input[type=file]` in it at all.
 
-| Area             | What it does now                                                                                         |
-| ---------------- | -------------------------------------------------------------------------------------------------------- |
-| ROM source       | One file the site serves (`src/calculator/romSource.ts`), overridable with `VITE_ROM_URL`                |
-| Boot             | Served ROM first, the copy in IndexedDB second, one sentence in the screen last. All without a click      |
-| Caching          | Stored with the server's `etag` and `last-modified`, revalidated with `If-None-Match`, 304 keeps it      |
-| Failures         | 404, a lost connection, or a file that is not a ROM each end in one plain sentence inside the LCD         |
-| Owner's back door| Dropping a `.rom` file on the calculator still replaces the served ROM. The interface never mentions it   |
-| Look             | Moulded key caps in the hardware's own colours, a charcoal case lit from above, the LCD in a recessed bezel |
-| Owner docs       | `public/rom/README.md`: how to put your own dump in place, and what the licence allows                    |
+| Area              | What it does now                                                                                            |
+| ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| ROM source        | One file the site serves (`src/calculator/romSource.ts`), overridable with `VITE_ROM_URL`                   |
+| Boot              | Served ROM first, the copy in IndexedDB second, one sentence in the screen last. All without a click        |
+| Caching           | Stored with the server's `etag` and `last-modified`, revalidated with `If-None-Match`, 304 keeps it         |
+| Failures          | 404, a lost connection, or a file that is not a ROM each end in one plain sentence inside the LCD           |
+| Owner's back door | Dropping a `.rom` file on the calculator still replaces the served ROM. The interface never mentions it     |
+| Look              | Moulded key caps in the hardware's own colours, a charcoal case lit from above, the LCD in a recessed bezel |
+| Owner docs        | `public/rom/README.md`: how to put your own dump in place, and what the licence allows                      |
 
 **No ROM means no boot, and the page says so.** With no file at that path and nothing in the browser, the screen shows
 "This site has no ROM installed yet, so the calculator cannot boot." It is a status message, not a simulation: the
@@ -46,20 +46,20 @@ Vertex, not in the repository, not in `public/`, not in `dist/`, not in the sour
 
 New in this round:
 
-| Area                | What it does now                                                                                        |
-| ------------------- | ------------------------------------------------------------------------------------------------------- |
-| Boot                | The worker starts before React renders, so the WebAssembly compile overlaps with the first paint          |
-| Restore             | The stored ROM and saved state are read in one go and booted without a click                             |
-| Storage             | ROM and state in IndexedDB as `ArrayBuffer`, with `navigator.storage.persist()` after every import        |
-| Loading             | The case and keypad paint at once. Only the LCD shows a spinner, and only while the ROM boots             |
-| Failure             | A broken stored record, a refused ROM or a missing worker all end in one plain sentence, never a blank LCD |
-| Preload             | The built page preloads the WebAssembly and the worker                                                   |
-| Compile             | `WebAssembly.compileStreaming` with an `ArrayBuffer` fallback, on the page and in the worker              |
-| Touch               | Pointer events, no stuck keys, no double-tap zoom, 44 px targets, 130% default zoom on a coarse pointer   |
-| iPad and iPhone     | `100dvh`, safe-area insets, Apple meta tags, a one-time Add to Home Screen hint                           |
-| Validation          | A size and header preflight runs in microseconds before the emulator sees the file                        |
-| Scans               | `scan-forbidden.mjs` and `network-log.mjs` hardened, and a unit test runs the ROM scan                    |
-| Tests               | `e2e/startup.spec.ts` (16 areas), four new unit suites, `scripts/measure-startup.mjs`                    |
+| Area            | What it does now                                                                                           |
+| --------------- | ---------------------------------------------------------------------------------------------------------- |
+| Boot            | The worker starts before React renders, so the WebAssembly compile overlaps with the first paint           |
+| Restore         | The stored ROM and saved state are read in one go and booted without a click                               |
+| Storage         | ROM and state in IndexedDB as `ArrayBuffer`, with `navigator.storage.persist()` after every import         |
+| Loading         | The case and keypad paint at once. Only the LCD shows a spinner, and only while the ROM boots              |
+| Failure         | A broken stored record, a refused ROM or a missing worker all end in one plain sentence, never a blank LCD |
+| Preload         | The built page preloads the WebAssembly and the worker                                                     |
+| Compile         | `WebAssembly.compileStreaming` with an `ArrayBuffer` fallback, on the page and in the worker               |
+| Touch           | Pointer events, no stuck keys, no double-tap zoom, 44 px targets, 130% default zoom on a coarse pointer    |
+| iPad and iPhone | `100dvh`, safe-area insets, Apple meta tags, a one-time Add to Home Screen hint                            |
+| Validation      | A size and header preflight runs in microseconds before the emulator sees the file                         |
+| Scans           | `scan-forbidden.mjs` and `network-log.mjs` hardened, and a unit test runs the ROM scan                     |
+| Tests           | `e2e/startup.spec.ts` (16 areas), four new unit suites, `scripts/measure-startup.mjs`                      |
 
 ## Needs the owner (not faked here)
 

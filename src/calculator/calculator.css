@@ -353,7 +353,6 @@ body {
     inset: calc(-1 * var(--pad-y, 0px)) calc(-1 * var(--pad-x, 0px));
     border-radius: 7px;
   }
-
 }
 
 /*

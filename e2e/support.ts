@@ -45,7 +45,10 @@ export const syntheticRomBuffer = (): Buffer => Buffer.from(buildSyntheticRom())
  * Stands in for the ROM the site serves: `ok` (default), `missing` (404), `offline` (the request fails) or
  * `invalid` (four megabytes of nothing). `ok` answers 304 to a conditional request, exactly as a real host would.
  */
-export async function serveRom(page: Page, mode: 'ok' | 'missing' | 'offline' | 'invalid' = 'ok'): Promise<void> {
+export async function serveRom(
+  page: Page,
+  mode: 'ok' | 'missing' | 'offline' | 'invalid' = 'ok',
+): Promise<void> {
   await page.unroute(ROM_ROUTE);
   await page.route(ROM_ROUTE, async (route) => {
     if (mode === 'offline') return route.abort('failed');
