@@ -6,7 +6,10 @@ An ad-free TI-84 Plus CE calculator that runs in your browser. Vertex runs the r
 
 > Vertex is an independent project. It is not affiliated with or endorsed by Texas Instruments. TI-84 Plus CE is a trademark of Texas Instruments.
 
-**Live:** https://shreyas-tech7.github.io/Vertex/ (after the redesign merges to `main`)
+**Live:** https://shreyas-tech7.github.io/Vertex/
+
+**Status:** maintained. The redesign is merged into `main`. The public build has no ROM, so the live calculator shows
+the "no ROM installed" sentence. That is expected. See Known issues.
 
 ## How it works
 
@@ -71,6 +74,26 @@ Every push to `main` runs `.github/workflows/pages.yml`, which builds the app an
 branch. The build uses relative asset paths, so it works on any static host. `public/_headers` (Netlify, Cloudflare Pages)
 and `vercel.json` carry the Content Security Policy and security headers for hosts that can send them. Set `SITE_URL`
 at build time if the site lives somewhere other than the default, so hreflang and sitemap links are right.
+
+## Testing
+
+`npm test` runs the unit tests. `npm run check` runs every check that CI runs. CI also runs `npm run format:check`
+and the end-to-end tests in Chromium (allowed to fail for now).
+
+## Env var names
+
+No secrets. All of these are optional build or test settings. See `.env.example`.
+
+- `VITE_ROM_URL`, `SITE_URL`, `BASE_URL`
+- `VERTEX_CHROMIUM_PATH`, `VERTEX_SKIP_FIREFOX`, `VERTEX_SKIP_WEBKIT`, `VERTEX_FORCE_WEBKIT`
+- `CEMU_DIR`, `OUT_DIR`, `REF_DIR`, `RUNS`, `PUPPETEER_DIR` (scripts only)
+
+## Known issues
+
+- The live site has no ROM, so the calculator cannot boot there. Putting a ROM on a public host would distribute TI's
+  operating system, which the licence above does not allow. Decide on this before you add one.
+- 4 moderate dev dependency advisories remain. They need a major `vite-plugin-pwa` change.
+- Several old branches are already merged or replaced. See RESULT notes in the cleanup PR.
 
 ## Licenses
 

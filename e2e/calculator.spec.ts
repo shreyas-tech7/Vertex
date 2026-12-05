@@ -19,7 +19,9 @@ import {
 } from './support.ts';
 
 test.describe('the ROM the site serves', () => {
-  test('boots on its own when the page opens, with nothing to click and nothing to upload', async ({ page }) => {
+  test('boots on its own when the page opens, with nothing to click and nothing to upload', async ({
+    page,
+  }) => {
     await openCalculator(page);
     // No click, no file, no setup: the calculator is running.
     await expect(page.locator('.calc-body')).toHaveAttribute('data-phase', 'running', { timeout: 30_000 });
@@ -94,7 +96,10 @@ test.describe('the ROM the site serves', () => {
     expect(seen.panelSeen).toBe(false);
   });
 
-  test('a site with no ROM says so in one sentence, and still asks for no file', async ({ page, problems }) => {
+  test('a site with no ROM says so in one sentence, and still asks for no file', async ({
+    page,
+    problems,
+  }) => {
     await serveRom(page, 'missing');
     await openCalculator(page);
     await expect(page.locator('.calc-body')).toHaveAttribute('data-phase', 'needRom');
@@ -139,7 +144,9 @@ test.describe('the ROM the site serves', () => {
     await expect(page.locator('.screen-status')).toContainText('not a TI-84 Plus CE ROM');
   });
 
-  test('a ROM dropped on the calculator replaces the served one, with no prompt anywhere', async ({ page }) => {
+  test('a ROM dropped on the calculator replaces the served one, with no prompt anywhere', async ({
+    page,
+  }) => {
     await openCalculator(page);
     await loadSyntheticRom(page);
     const dataTransfer = await romDataTransfer(page);
@@ -203,7 +210,10 @@ test.describe('the ROM the site serves', () => {
   });
 
   for (const lang of LANGS) {
-    test(`${lang}: the no-ROM sentence fits the 232 x 174 LCD without scrolling`, async ({ page, problems }) => {
+    test(`${lang}: the no-ROM sentence fits the 232 x 174 LCD without scrolling`, async ({
+      page,
+      problems,
+    }) => {
       await serveRom(page, 'missing');
       await openCalculator(page, `?lang=${lang}`);
       await expect(page.locator('.calc-body')).toHaveAttribute('data-phase', 'needRom');

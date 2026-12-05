@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # CLAUDE.md — notes for future agent sessions
 
 **Read `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (entries tagged R1), `docs/STATUS.md` and `docs/PLAN.md` first.**

@@ -96,7 +96,11 @@ export function CalculatorApp() {
   const noRom = calculator.phase === 'needRom';
   const loading = !unsupported && !noRom && calculator.phase !== 'running' && calculator.phase !== 'failed';
   // One plain sentence inside the screen. Never a picker, never a drop zone, never a wizard link.
-  const status = noRom ? (calculator.error ? strings.errors[calculator.error] : strings.errors.missing) : null;
+  const status = noRom
+    ? calculator.error
+      ? strings.errors[calculator.error]
+      : strings.errors.missing
+    : null;
 
   return (
     <>

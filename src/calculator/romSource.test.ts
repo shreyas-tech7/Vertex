@@ -7,7 +7,11 @@ import { ROM_PATH, downloadRom, romUrl, romVersionOf, sameVersion, type RomVersi
  * fixture: a test file, not a calculator image.
  */
 const ROM = buildSyntheticRom().buffer as ArrayBuffer;
-const VERSION: RomVersion = { size: ROM.byteLength, etag: '"v1"', lastModified: 'Mon, 01 Jan 2024 00:00:00 GMT' };
+const VERSION: RomVersion = {
+  size: ROM.byteLength,
+  etag: '"v1"',
+  lastModified: 'Mon, 01 Jan 2024 00:00:00 GMT',
+};
 
 type Fetch = typeof globalThis.fetch;
 
@@ -35,9 +39,9 @@ describe('romSource', () => {
   });
 
   it('reads the size, the ETag and Last-Modified a server sent', () => {
-    expect(romVersionOf(response({ status: 200, headers: { etag: '"a"', 'last-modified': 'today' } }), 12)).toEqual(
-      { size: 12, etag: '"a"', lastModified: 'today' },
-    );
+    expect(
+      romVersionOf(response({ status: 200, headers: { etag: '"a"', 'last-modified': 'today' } }), 12),
+    ).toEqual({ size: 12, etag: '"a"', lastModified: 'today' });
     expect(romVersionOf(response({ status: 200 }), 4)).toEqual({ size: 4, etag: '', lastModified: '' });
   });
 

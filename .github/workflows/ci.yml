@@ -1,0 +1,65 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'cleanup/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=2048
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Required files
+        run: |
+          missing=0
+          for f in AGENTS.md CLAUDE.md README.md .env.example .gitignore; do
+            if [ ! -f "$f" ]; then echo "Missing $f"; missing=1; fi
+          done
+          exit $missing
+
+      - name: No tracked env files
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '(^|/)\.env\.example$' || true)
+          if [ -n "$bad" ]; then echo "Tracked env files:"; echo "$bad"; exit 1; fi
+
+      - name: Secret scan (gitleaks)
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks dir . --redact --no-banner --exit-code 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Format
+        run: npm run format:check
+
+      - name: Typecheck, lint, unit tests, build, forbidden-content scan
+        run: npm run check
+
+      - name: Generated pages are committed
+        run: git diff --exit-code
+
+      - name: End-to-end tests (Chromium only, allowed to fail for now)
+        continue-on-error: true
+        env:
+          VERTEX_SKIP_FIREFOX: '1'
+          VERTEX_SKIP_WEBKIT: '1'
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e

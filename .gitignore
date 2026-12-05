@@ -27,3 +27,10 @@ emulator/.cache
 !docs/screenshots
 # Browser downloaded for the end-to-end tests (scripts/fetch-chromium.mjs)
 .cache/chromium
+
+# Secrets and local tool settings
+settings.local.json
+*.pem
+*.key
+__pycache__/
+.venv/

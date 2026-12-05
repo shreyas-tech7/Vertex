@@ -36,7 +36,9 @@ test.describe('first run', () => {
     await expect(page.locator('.keypad [data-key]')).toHaveCount(50);
     await expect(page.getByLabel('Calculator screen')).toBeVisible();
     // No multi-step wizard, no engine picker, no Next button, and no upload of any kind.
-    await expect(page.getByRole('button', { name: /next|continue|skip|choose|replace|remove/i })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /next|continue|skip|choose|replace|remove/i })).toHaveCount(
+      0,
+    );
     await expect(page.locator('input[type=file]')).toHaveCount(0);
     await expect(page.locator('.rom-panel')).toHaveCount(0);
     await expect(page.locator('.calc-body')).toHaveAttribute('data-phase', 'running', { timeout: 30_000 });
@@ -107,7 +109,9 @@ test.describe('ROM paths', () => {
 });
 
 test.describe('stored ROM', () => {
-  test('a ROM already in IndexedDB boots the calculator with no click and no ROM screen', async ({ page }) => {
+  test('a ROM already in IndexedDB boots the calculator with no click and no ROM screen', async ({
+    page,
+  }) => {
     await seedStoredRom(page);
     // Watch the page from its first script, so a step that came and went cannot hide.
     await page.addInitScript(() => {
@@ -117,7 +121,10 @@ test.describe('stored ROM', () => {
       new MutationObserver(() => {
         const phase = document.querySelector('.calc-body')?.getAttribute('data-phase');
         if (phase && record.phases.at(-1) !== phase) record.phases.push(phase);
-        record.panels = Math.max(record.panels, document.querySelectorAll('.rom-panel, input[type=file]').length);
+        record.panels = Math.max(
+          record.panels,
+          document.querySelectorAll('.rom-panel, input[type=file]').length,
+        );
       }).observe(document, {
         subtree: true,
         childList: true,
