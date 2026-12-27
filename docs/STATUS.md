@@ -86,7 +86,8 @@ New in this round:
 **The ROM in every one of those runs is the synthetic fixture** (`src/test-support/syntheticRom.ts`), which is a test
 file, not a calculator image. It proves the pipeline; it does not prove TI-OS. No real ROM was involved.
 
-The numbers above are real and were produced on this branch. Run the commands to reproduce them.
+The numbers above are real and were produced on the R4 branch, now merged into `main`. Run the commands to
+reproduce them.
 
 ## Not verified (needs a real ROM from the owner's own calculator)
 

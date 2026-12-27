@@ -24,7 +24,7 @@ Vertex is an ad free TI-84 Plus CE calculator for the browser. It runs the real 
 - typecheck, lint, 437 unit tests pass (1 skipped, 438 total), build and the ROM scan pass.
 - Pages deploy works. The public build has no ROM, so the calculator shows the no ROM message.
 - Pull request CI runs from `.github/workflows/ci.yml`. The last run on `main` passed on 2026-12-05.
-- 5 moderate dev dependency advisories remain (`npm audit`, all dev only; need a major vite-plugin-pwa change).
+- 5 moderate dev dependency advisories remain (`npm audit`, all dev only). `semver` can be fixed with `npm audit fix`; the other 4 (glob, minimatch, vite-plugin-pwa, workbox-build) need a major vite-plugin-pwa change.
 
 ## Next work
 
