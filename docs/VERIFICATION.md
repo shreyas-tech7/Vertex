@@ -3,8 +3,9 @@
 What was run, how to repeat it, and what came out. Nothing here ran a real TI-OS ROM. No ROM was or may be obtained.
 See `docs/STATUS.md` for what that leaves unverified.
 
-The R3 sections below are this round. Sections F1 to F11 were recorded on `ti84-redesign` in round R2 and were not
-re-measured, except where a section says otherwise.
+The R3 sections below are a historical record from round R3 on `arena/01a10503-vertex` and are not current numbers.
+Sections F1 to F11 were recorded on `ti84-redesign` in round R2 and were not re-measured, except where a section
+says otherwise.
 
 | Check                                                           | Result                                                                 | Repeat with                                                                                               |
 | --------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |

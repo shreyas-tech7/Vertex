@@ -1,6 +1,7 @@
 # Vertex
 
-An ad-free TI-84 Plus CE calculator that runs in your browser. Vertex runs the real TI-OS on
+An ad-free TI-84 Plus CE calculator that runs in your browser. Vertex is for students, teachers and anyone who
+needs a graphing calculator in a browser tab. It runs the real TI-OS on
 [CEmu](https://github.com/CE-Programming/CEmu), an open source emulator compiled to WebAssembly, and boots the ROM
 **the site serves** without a click, a file or any setup. No ads, no accounts, no tracking.
 
@@ -41,19 +42,72 @@ committed (`*.rom` is in `.gitignore`), never published, and never fetched from 
 **A site with no ROM says so.** The screen shows one sentence, "This site has no ROM installed yet, so the calculator
 cannot boot." There is no fake boot, no simulated screen and no file picker: visitors are never asked for a file.
 
-## Running locally
+## Quick Start
+
+Requirements: Node 22.18 or newer, npm, and git. A ROM is optional. Without one the calculator shows the no-ROM
+sentence.
 
 ```bash
-npm install
-cp your-own-dump.rom public/rom/ti84ce.rom   # optional: without it the screen says so
+git clone https://github.com/shreyas-tech7/Vertex.git
+cd Vertex
+npm ci
 npm run dev          # http://localhost:5173
+```
+
+`npm ci` output on Node 24.22.1 and npm 11.19.1:
+
+```text
+added 459 packages, and audited 460 packages in 12s
+
+139 packages are looking for funding
+  run `npm fund` for details
+
+5 moderate severity vulnerabilities
+```
+
+To boot a real TI-OS locally, copy your own dump first (never commit it):
+
+```bash
+cp ~/Documents/TI-84-Plus-CE.rom public/rom/ti84ce.rom
+```
+
+Run the checks and the end-to-end tests:
+
+```bash
 npm run check        # typecheck, lint, unit tests, build, forbidden-content scan
 npm run test:e2e     # builds, then Playwright (Chromium, Firefox, WebKit desktop, iPad, iPhone, phone viewport)
 npm run scan         # no ROMs, OS images, TI art or TI hosts in the repo, the build or the source archive
 ```
 
-Needs Node 22.18 or newer. In a sandbox without Playwright's browser downloads, point `VERTEX_CHROMIUM_PATH` at any
-Chromium and set `VERTEX_SKIP_FIREFOX=1 VERTEX_SKIP_WEBKIT=1`.
+`npm run check` output (abridged):
+
+```text
+> vertex-calculator@0.1.0 typecheck
+> tsc --noEmit
+
+> vertex-calculator@0.1.0 lint
+> eslint .
+
+> vertex-calculator@0.1.0 test
+> vitest run
+
+ Test Files  13 passed (13)
+      Tests  437 passed | 1 skipped (438)
+
+> vertex-calculator@0.1.0 build
+> tsc --noEmit && vite build
+
+✓ built in 445ms
+
+> vertex-calculator@0.1.0 scan
+> node scripts/scan-forbidden.mjs
+
+scanned 155 repository files, 52 build files, 400 archive entries
+clean: no ROM files, no OS images, no TI art, no references to TI or Pearson emulator hosts
+```
+
+In a sandbox without Playwright's browser downloads, point `VERTEX_CHROMIUM_PATH` at any Chromium and set
+`VERTEX_SKIP_FIREFOX=1 VERTEX_SKIP_WEBKIT=1`.
 
 The emulator is committed pre-built (`emulator/dist`). To rebuild it from the pinned CEmu commit:
 
@@ -77,8 +131,9 @@ at build time if the site lives somewhere other than the default, so hreflang an
 
 ## Testing
 
-`npm test` runs the unit tests. `npm run check` runs every check that CI runs. CI also runs `npm run format:check`
-and the end-to-end tests in Chromium (allowed to fail for now).
+`npm test` runs the unit tests (437 passed, 1 skipped on 2026-12-27). `npm run check` runs typecheck, lint, unit tests,
+build and the forbidden-content scan. CI also runs `npm run format:check` and the end-to-end tests in Chromium (allowed
+to fail for now).
 
 ## Env var names
 
@@ -92,7 +147,7 @@ No secrets. All of these are optional build or test settings. See `.env.example`
 
 - The live site has no ROM, so the calculator cannot boot there. Putting a ROM on a public host would distribute TI's
   operating system, which the licence above does not allow. Decide on this before you add one.
-- 4 moderate dev dependency advisories remain. They need a major `vite-plugin-pwa` change.
+- 5 moderate dev dependency advisories remain (`npm audit`). Clearing the `vite-plugin-pwa` ones needs a major plugin change.
 - Several old branches are already merged or replaced. See RESULT notes in the cleanup PR.
 
 ## Licenses
