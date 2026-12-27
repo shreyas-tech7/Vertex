@@ -4,7 +4,7 @@ Honest state of the project. Anything unfinished, unverified, or different from 
 
 ## Current milestone
 
-R4 (the site serves the ROM) on `arena/68c73bc5-vertex`, a PR into `main`, branched from `main` at `285aac7`.
+R4 (the site serves the ROM) is merged into `main`. The last merged change is PR #7 (December 2026 cleanup).
 
 **Nothing in this repository has ever run a real TI-OS ROM**, and this round did not change that: no ROM was
 downloaded, and none may be. The operating system in a TI-84 Plus CE is Texas Instruments' copyrighted software. Its
@@ -72,9 +72,9 @@ New in this round:
 4. Check that the ROM survives a reload and a browser restart on a real device.
 5. Measure cold and warm load on the live site. The numbers in `docs/VERIFICATION.md` come from localhost.
 
-## Verified this round (R4)
+## Verified in R4 (historical)
 
-- `npm run check` (typecheck, lint, 438 unit tests, build, ROM scan): pass.
+- `npm run check` (typecheck, lint, 437 unit tests pass and 1 skipped, 438 total, build, ROM scan): pass.
 - `npm run test:e2e` in Chromium and the phone profile: 242 pass, 10 skipped on purpose, 0 fail, 3.6 minutes. Firefox
   and WebKit have no binary in this sandbox and are NOT CHECKED here.
 - Every e2e test runs against a page whose ROM route answers with the synthetic fixture, so the whole suite exercises
@@ -113,8 +113,8 @@ The numbers above are real and were produced on this branch. Run the commands to
 
 ## Known gaps
 
-- **The clean-room engine does not exist.** The task's "Switch to the real TI-OS" option for first-time visitors has
-  nothing to switch from, so a first visit asks for a ROM in one step instead.
+- **The clean-room engine does not exist.** A first visit with no ROM on the site shows the no-ROM sentence, and the
+  calculator does not boot.
 - **Cold and warm load were measured on localhost**, not over a network, and with the synthetic ROM. A real 4 MB ROM
   and a real connection will be slower.
 - **The preload links made no measurable difference on localhost** (231 ms without them, 229 ms with them in the
@@ -148,8 +148,6 @@ The numbers above are real and were produced on this branch. Run the commands to
 
 ## Open items
 
-- **CI workflow is not active on GitHub.** Pushing `.github/workflows/ci.yml` is rejected for the GitHub App token
-  used here (missing `workflows` permission). The workflow is committed as `docs/ci/github-actions-ci.yml`. To
-  activate it run `mkdir -p .github/workflows && cp docs/ci/github-actions-ci.yml .github/workflows/ci.yml` and push
-  with a token that has the `workflow` scope.
-- No preview deploy is configured for this branch. The existing `pages.yml` deploys `main` only.
+- **CI workflow is active.** `.github/workflows/ci.yml` runs on pull requests and on `main`. The run on `main` for
+  commit `1683540` passed on 2026-12-05. `docs/ci/github-actions-ci.yml` is kept in sync as a copy.
+- The `pages.yml` workflow deploys `main` only. No preview deploy is configured.

@@ -18,13 +18,13 @@ Vertex is an ad free TI-84 Plus CE calculator for the browser. It runs the real 
 - docs/ARCHITECTURE.md, docs/DECISIONS.md, docs/STATUS.md, docs/PLAN.md, docs/VERIFICATION.md
 - Agent rules: AGENTS.md. Repo notes: CLAUDE.md
 
-## Current state (2026-12-02)
+## Current state (2026-12-27)
 
-- Maintained. Last feature merge 2026-10-11 (PR #6).
-- typecheck, lint, 437 unit tests, build and the ROM scan pass.
+- Maintained. Latest merge 2026-12-05 (PR #7).
+- typecheck, lint, 437 unit tests pass (1 skipped, 438 total), build and the ROM scan pass.
 - Pages deploy works. The public build has no ROM, so the calculator shows the no ROM message.
-- CI for pull requests added in the December 2026 cleanup (it was stored in docs/ci but never active).
-- 4 moderate dev dependency advisories remain (need a major vite-plugin-pwa change).
+- Pull request CI runs from `.github/workflows/ci.yml`. The last run on `main` passed on 2026-12-05.
+- 5 moderate dev dependency advisories remain (`npm audit`, all dev only; need a major vite-plugin-pwa change).
 
 ## Next work
 
